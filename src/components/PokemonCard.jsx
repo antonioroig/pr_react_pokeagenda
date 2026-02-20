@@ -1,20 +1,24 @@
+import { capitalize } from '../utils/strings.js';
+
 function PokemonCard({ pokemon }) {
   return (
     <article className="card">
       <img
         src={pokemon.image}
-        alt={pokemon.name}
+        alt={capitalize(pokemon.name)}
         loading="lazy"
       />
 
       <div className="card__body">
         <h2>
-          #{pokemon.id} · {pokemon.name}
+          #{pokemon.id} · {capitalize(pokemon.name)}
         </h2>
 
         <ul className="types">
           {pokemon.types.map((type) => (
-            <li key={type}>{type}</li>
+            <li key={type}>
+              {capitalize(type)}
+            </li>
           ))}
         </ul>
 
